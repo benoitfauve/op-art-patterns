@@ -2,6 +2,10 @@
 
 A small browser based tool for turning images into Op Art line patterns. It starts with Example 1 (Alan Turing); choose Example 2 for a gradient shape, or upload your own image. Adjust line count and smoothing, then download a PNG.
 
+<p align="center">Live app <a href="https://benoitfauve.github.io/op-art-patterns/">op-art-patterns ↗</a></p>
+
+<p align="center"><img src="https://benoitfauve.github.io/images/op-art-patterns/op-art-app.jpg" alt="Op Art Patterns web app" width="800"></p>
+
 ## About the experiment
 
 **Inspired by Vasarely**

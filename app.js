@@ -173,7 +173,7 @@ document.querySelector("#example1").addEventListener("click", () => {
   loadExample("examples/alan-turing.jpg", "Alan Turing");
 });
 document.querySelector("#example2").addEventListener("click", () => {
-  loadExample("examples/gradient-form.svg", "Gradient form");
+  loadExample("examples/gradient-form.png", "Gradient form");
 });
 
 uploadInput.addEventListener("change", () => {

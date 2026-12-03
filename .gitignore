@@ -1,3 +1,15 @@
 /*.png
+!/favicon.png
 /*.jpeg
 /*.jpg
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# macOS
+.DS_Store
