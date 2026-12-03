@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f2ef">
+    <title>Optical image study</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <span class="wordmark">M / O</span>
+      <button class="about-trigger" id="about-open" type="button" aria-label="About this project">i</button>
+    </header>
+
+    <main class="workspace">
+      <section class="preview-section" aria-label="Live image preview">
+        <div class="preview-topline">
+          <button class="icon-button upload-trigger" id="upload-trigger" type="button" aria-label="Upload image" title="Upload image"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 13V3m0 0L6.5 6.5M10 3l3.5 3.5M3.5 12.5v4h13v-4" /></svg></button>
+          <div class="preview-actions">
+            <button class="text-button example-trigger" id="example1" type="button">Example 1</button>
+            <button class="text-button example-trigger" id="example2" type="button">Example 2</button>
+            <button id="view-toggle" class="icon-button" type="button" aria-label="View original" title="View original"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M1.5 10s3-5.5 8.5-5.5 8.5 5.5 8.5 5.5-3 5.5-8.5 5.5S1.5 10 1.5 10Z"/><circle cx="10" cy="10" r="2.5"/></svg></button>
+            <button id="export-button" class="icon-button export-button" type="button" aria-label="Download rendered image" title="Download rendered image"><svg class="download-icon" aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 13v3.5h13V13" /></svg></button>
+          </div>
+        </div>
+        <input id="image-upload" type="file" accept="image/*" hidden>
+        <div class="canvas-frame" id="canvas-frame">
+          <canvas id="preview" aria-label="Live optical rendering"></canvas>
+          <div class="empty-state" id="empty-state" hidden>
+            <span class="empty-cross" aria-hidden="true">＋</span>
+            <span>Choose an image to begin</span>
+          </div>
+        </div>
+        <div class="preview-caption">
+          <span id="dimensions">800 × 800 PX</span>
+          <span id="image-name">ALAN TURING</span>
+        </div>
+        <p class="export-status" id="export-status" aria-live="polite"></p>
+      </section>
+
+      <aside class="controls" aria-label="Image parameters">
+        <div class="control-group">
+          <div class="control-label">
+            <label for="line-count">Line count</label>
+            <output id="line-count-value" for="line-count">30</output>
+          </div>
+          <input id="line-count" type="range" min="8" max="120" step="1" value="30">
+        </div>
+
+        <div class="control-group">
+          <div class="control-label">
+            <label for="smoothing">Smoothing</label>
+            <output id="smoothing-value" for="smoothing">5</output>
+          </div>
+          <input id="smoothing" type="range" min="1" max="15" step="2" value="5">
+        </div>
+
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>AN EXPERIMENT IN OP ART PATTERNS</span>
+    </footer>
+
+    <dialog id="about-dialog" aria-label="About this project">
+      <form method="dialog">
+        <button class="dialog-close" aria-label="Close explanation">×</button>
+      </form>
+      <p><strong>Inspired by Vasarely</strong></p>
+      <p>This began as an experiment in March 2025, with a few lines of Python in a notebook. It came out of nowhere.</p>
+      <p>Op Art's repeating geometric patterns, high-contrast lines and carefully controlled spacing can be recreated with surprisingly short scripts.</p>
+      <p>The process transforms a photograph into vertical white bars on a black background. The brightness of each part of the image determines the width of its corresponding bar, while smoothing softens the transitions between them.</p>
+      <p><strong>Line count</strong> sets the number of bars. <strong>Smoothing</strong> controls how gradually their widths change between light and dark areas.</p>
+      <p><strong>Further reading (in French)</strong></p>
+      <ul class="resource-list">
+        <li><span>[Catalogue]</span> <a href="https://www.centrepompidou.fr/fr/ressources/oeuvre/c8Ebek7" target="_blank" rel="noreferrer">Victor Vasarely: <em>Hommage à Georges Pompidou</em>, 1976</a></li>
+        <li><span>[Article]</span> <a href="https://www.centrepompidou.fr/en/pompidou-plus/magazine/article/focus-sur-hommage-a-georges-pompidou-de-victor-vasarely" target="_blank" rel="noreferrer">Focus sur <em>Hommage à Georges Pompidou</em></a></li>
+      </ul>
+      <p>The code and original notebook are available on <a class="github-link" href="https://github.com/benoitfauve/op-art-patterns" target="_blank" rel="noreferrer" aria-label="GitHub repository"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.9-1.18-.9-1.18-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.72 1.22 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.87 3.76-3.66 3.96.29.25.54.73.54 1.47v2.19c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg> GitHub</a>.</p>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
